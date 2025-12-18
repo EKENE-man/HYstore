@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart | ProShop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">HYstore</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="orders.html">My Orders</a>
+        <a href="shop.html">Shop</a>
+    </nav>
+</header>
+
+<section class="products">
+    <h2>Your Cart</h2>
+    {% if cart_items %}
+    <table>
+        <thead>
+            <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>₦{{ item.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₦{{ item.subtotal }}</td>
+                <td>
+                    <a href="{{ url_for('update_cart', product_id=item.id, action='inc') }}">+</a>
+                    <a href="{{ url_for('update_cart', product_id=item.id, action='dec') }}">-</a>
+                    <a href="{{ url_for('update_cart', product_id=item.id, action='remove') }}">Remove</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Total: ₦{{ total }}</h3>
+    <a href="{{ url_for('checkout') }}">Proceed to Checkout</a>
+    {% else %}
+    <p>Your cart is empty.</p>
+    {% endif %}
+</section>
+
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin | HYstore</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="header">
+    <div class="logo">HYstore ADMIN</div>
+</header>
+<section class="products">
+    <h2>Admin Panel</h2>
+
+    <form method="POST" action="{{ url_for('admin') }}">
+        <input type="text" name="name" placeholder="Product Name" required>
+        <input type="number" name="price" placeholder="Price" required>
+        <button type="submit">Add Product</button>
+    </form>
+
+    <h3>Products</h3>
+    <ul>
+        {% for p in products %}
+            <li>{{ p.name }} - ₦{{ p.price }} <a href="{{ url_for('delete_product', product_id=p.id) }}">Delete</a></li>
+        {% endfor %}
+    </ul>
+</section>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<script src="https://js.paystack.co/v1/inline.js"></script>
+
+<button onclick="payWithPaystack()">Pay Now</button>
+
+<script>
+function payWithPaystack(){
+  let handler = PaystackPop.setup({
+    key: 'pk_test_xxxxxxxxxxxxx',
+    email: 'customer@email.com',
+    amount: 500000,
+    currency: "NGN",
+    callback: function(response){
+        alert('Payment successful: ' + response.reference);
+    }
+  });
+  handler.openIframe();
+}
+</script>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Orders | HYstore</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">HYstore ADMIN</div>
+</header>
+
+<section class="products">
+    <h2>All Customer Orders</h2>
+    {% if orders %}
+    {% for order in orders %}
+    <div style="background:#fff;padding:15px;margin-bottom:15px;">
+        <p><strong>Customer:</strong> {{ order.customer_name }}</p>
+        <p><strong>Total:</strong> ₦{{ order.total }}</p>
+        <p><strong>Status:</strong> {{ order.status }}</p>
+        <p><strong>Date:</strong> {{ order.date }}</p>
+        <p><strong>Items:</strong></p>
+        <ul>
+            {% for item in order['items'] %}
+                <li>{{ item.product_name }} × {{ item.quantity }} - ₦{{ item.price }}</li>
+            {% endfor %}
+        </ul>
+        <label for="status-{{ order.id }}">Status:</label>
+        <select id="status-{{ order.id }}" aria-label="Order status for order {{ order.id }}" onchange="updateStatus({{ order.id }}, this.value)">
+            <option value="Processing" {% if order.status == "Processing" %}selected{% endif %}>Processing</option>
+            <option value="Out for Delivery" {% if order.status == "Out for Delivery" %}selected{% endif %}>Out for Delivery</option>
+            <option value="Delivered" {% if order.status == "Delivered" %}selected{% endif %}>Delivered</option>
+        </select>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p>No orders yet.</p>
+    {% endif %}
+</section>
+
+<script>
+function updateStatus(orderId, value){
+    const encoded = encodeURIComponent(value);
+    window.location = '/update_status/' + orderId + '/' + encoded;
+}
+</script>
+
+</body>
+</html>
